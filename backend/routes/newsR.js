@@ -1,0 +1,11 @@
+const express = require("express");
+const r = express.Router();
+const ctl = require("../controllers/newsCtl");
+const auth = require("../middle/authMw");
+r.get("/", ctl.getAll);
+r.get("/top", ctl.getTop);
+r.get("/:id", ctl.getOne);
+r.post("/", auth, ctl.create);
+r.put("/:id", auth, ctl.update);
+r.delete("/:id", auth, ctl.del);
+module.exports = r;
